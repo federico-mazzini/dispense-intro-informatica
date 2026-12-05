@@ -41,23 +41,24 @@
   #fregio
   #align(center + horizon)[
     #text(size: 49pt, weight: "bold", fill: rosso, titolo)
-    #v(12pt)
+    #v(2pt)
     #text(size: 27pt, weight: "bold", sottotitolo)
   ]
 ]
 
 #let slide(titolo, sottotitolo, body) = page[
+  #let spazio-sotto-sottotitolo = 10pt
   #fregio
-  #block(width: 100%, height: 91pt)[
+  #block(width: 100%, height: 91pt + spazio-sotto-sottotitolo)[
     #align(center)[
       #text(size: 36pt, weight: "bold", fill: rosso, titolo)
-      #v(5pt)
+      #v(-5pt)
       #text(size: 24pt, weight: "bold", sottotitolo)
     ]
   ]
   #context {
     let corpo = block(width: larghezza, breakable: false, spacing: 0pt, body)
-    if measure(corpo, width: larghezza).height > altezza-corpo {
+    if measure(corpo, width: larghezza).height > altezza-corpo - spazio-sotto-sottotitolo {
       panic("Il contenuto supera l’area disponibile nella slide: " + titolo)
     }
     corpo

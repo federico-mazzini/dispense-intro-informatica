@@ -45,25 +45,16 @@
   )
 ]
 
-#slide("Che cos’è un computer?", "Un dispositivo elettronico programmabile")[
-  Un *computer* è una macchina che usa l’energia elettrica per eseguire le istruzioni di un *programma*.
+#slide("Che cos’è un computer?", "La definizione")[
+  Un *computer* è un *dispositivo elettronico programmabile*.
 
-  Un *programma* è una sequenza di istruzioni: indica al computer che cosa deve fare.
+  Un *programma* è una sequenza di istruzioni che indica al computer che cosa fare.
 
-  *Programmabile* significa che la stessa macchina può svolgere compiti diversi usando programmi diversi.
+  *Programmabile* significa che il computer può eseguire le istruzioni di un programma. Il compito che svolge dipende dal programma che esegue.
 ]
 
-#slide("Come funziona un computer", "Riceve dati, li elabora e produce risultati")[
-  #set text(size: 24pt)
-  I *dati* possono essere numeri, testi, immagini e suoni. *Elaborarli* significa eseguire operazioni su di essi per ottenere un risultato.
-
-  #tavola("/assets/svg/computer-dati-programma-risultati.svg", altezza: 185pt)
-  #v(8pt)
-  *Calcolatrice:* inseriamo 2 e 3 → il programma esegue la somma → sullo schermo compare 5.
-]
-
-#slide("La stessa macchina, tanti usi", "Cambia il programma, cambia ciò che possiamo fare")[
-  Un’*applicazione*, o *app*, è un programma che usiamo per svolgere un’attività.
+#slide("Che cos’è un computer?", "Una macchina \"universale\"")[
+  La macchina rimane la stessa: sono i *programmi* a permetterci di usarla in modi diversi.
 
   #v(12pt)
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 28pt,
@@ -74,8 +65,31 @@
     [*Telefono* \
       Con un’app per le chiamate parliamo con un’altra persona.],
   )
-  #v(16pt)
-  La macchina rimane la stessa: sono i *programmi* a permetterci di usarla in modi diversi.
+]
+
+#slide("Come funziona un computer", "Le quattro operazioni fondamentali")[
+  #tavola("/assets/svg/computer-quattro-operazioni.svg", altezza: 215pt)
+  #set text(size: 23pt)
+  *Esempio:* fai clic con il mouse sull’icona di una cartella. Il computer riceve il clic e il programma mostra sullo schermo il contenuto della cartella.
+]
+
+#slide("Come funziona un computer", "Le quattro operazioni fondamentali")[
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 22pt,
+    align: horizon,
+    image("/assets/svg/computer-quattro-operazioni.svg", width: 100%),
+    [
+      #set text(size: 21pt)
+      *Acquisizione.* Il computer riceve dati dall’esterno.
+
+      *Elaborazione.* Il computer esegue operazioni sui dati seguendo le istruzioni di un programma.
+
+      *Restituzione.* Il computer fornisce i risultati dell’elaborazione.
+
+      *Memorizzazione.* Il computer conserva dati e programmi.
+    ],
+  )
 ]
 
 #slide("Il computer", "Le principali tipologie")[
@@ -93,9 +107,9 @@
   #set block(spacing: 0pt)
   #tipo([Console], "console")[Computer pensati soprattutto per i videogiochi. Il giocatore invia comandi con un *controller*.]
   #v(11pt)
-  #tipo([Server], "server")[Computer che forniscono dati e servizi ad altri dispositivi collegati attraverso una rete.]
-  #v(11pt)
   #tipo([Dispositivi wearable], "smartwatch")[Computer *indossabili*, come gli smartwatch. I sensori rilevano dati, per esempio sul movimento.]
+  #v(11pt)
+  #tipo([Server], "server")[Computer che forniscono dati e servizi ad altri dispositivi collegati attraverso una rete.]
   #v(11pt)
   #tipo([Sistemi embedded], "embedded")[Computer *incorporati* in altri dispositivi per controllarne il funzionamento.]
 ]
@@ -115,11 +129,38 @@
 ]
 
 #slide("I sistemi embedded", "Esempi nell’uso quotidiano")[
-  #set text(size: 25pt)
-  - *Elettrodomestici:* controllano il funzionamento di lavatrici, forni a microonde e frigoriferi.
-  - *Automobili:* gestiscono il motore, gli airbag e l’*ABS*, che aiuta a evitare il bloccaggio delle ruote in frenata.
-  - *Dispositivi medici:* nel pacemaker aiutano il cuore a mantenere un ritmo regolare.
-  - *Robotica:* controllano i robot industriali nelle catene di montaggio.
+  #grid(
+    columns: (1.45fr, 1fr),
+    column-gutter: 30pt,
+    align: horizon,
+    [
+      #set text(size: 22pt)
+      #set list(spacing: 17pt)
+      - *Elettrodomestici:* controllano il funzionamento di lavatrici, forni a microonde e frigoriferi.
+      - *Automobili:* gestiscono il motore, gli airbag e l’*ABS*, che aiuta a evitare il bloccaggio delle ruote in frenata.
+      - *Dispositivi medici:* nel pacemaker aiutano il cuore a mantenere un ritmo regolare.
+      - *Robotica:* controllano i robot industriali nelle catene di montaggio.
+    ],
+    [#align(center)[
+      #image("/assets/svg/lavatrice.svg", height: 174pt)
+      #v(8pt)
+      #text(size: 19pt)[Nella *lavatrice*, il computer segue il programma scelto. Regola il carico dell’acqua, la temperatura e i giri del cestello durante il lavaggio e la centrifuga.]
+    ]],
+  )
+]
+
+#slide("Un computer nei frigoriferi", "Il caso del 2026")[
+  #due-colonne(
+    [#set text(size: 25pt)
+      Nell’ottobre del 2026, un attacco informatico ha colpito i sistemi di refrigerazione di centinaia di supermercati francesi. Gli hacker sono riusciti ad alterare la temperatura dei frigoriferi, causando il deterioramento degli alimenti.
+
+      Nei frigoriferi dei supermercati, i computer acquisiscono informazioni dai sensori di temperatura e regolano il funzionamento del sistema di raffreddamento.
+    ],
+    [#align(center)[
+      #image("/assets/immagini/3-introduzione-computer/frigoriferi-supermercato.png", width: 100%)
+    ]],
+    rapporto: (1.75fr, 1fr),
+  )
 ]
 
 #slide("Un computer che aiuta il cuore", "Il pacemaker")[
