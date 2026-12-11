@@ -1,14 +1,12 @@
 #import "/styles/percorso-computer.typ": *
-#show: percorso.with(titolo: "L’hardware", numero: "04", accento: rgb("#16717B"), sfondo: rgb("#EFF8F8"))
+#show: percorso.with(titolo: "L’hardware", mostra-sottotitolo: false, accento: rgb("#16717B"), sfondo: rgb("#EFF8F8"))
 
 #[
-#import "/styles/percorso-computer.typ": richiamo
 #import "/styles/template.typ": grigio
-#import "/styles/didattica.typ": esempio-teoria, da-ricordare
+#import "/styles/didattica.typ": esempio-teoria
+#set heading(numbering: none)
 
-#set par(spacing: 0.8em)
-
-#let foto(nome, altezza: 33mm, didascalia: none) = block(width: 100%, breakable: false)[
+#let foto(nome, altezza: 30mm, didascalia: none) = block(width: 100%, breakable: false)[
   #align(center, image(
     "/assets/immagini/4-hardware/" + nome + ".jpg",
     width: 100%, height: altezza, fit: "contain",
@@ -29,63 +27,35 @@
   )
 }
 
-= Architettura di Von Neumann
-
-== Il lavoro di un computer
-
-Il computer *riceve dati*, li *elabora* seguendo un programma e *restituisce risultati*. Queste tre fasi si chiamano *input, elaborazione e output*. Durante il lavoro può anche leggere o salvare dati nella memoria.
-
-#foto("schema-lavoro", altezza: 29mm, didascalia: [Input, elaborazione (_process_), output e archiviazione (_storage_).])
-
-- *Input.* Il computer riceve dati dall’esterno, ad esempio da tastiera, mouse o sensori.
-- *Elaborazione.* Il processore esegue le istruzioni del programma e lavora sui dati ricevuti.
-- *Output.* Il computer restituisce un risultato, per esempio mostrandolo sullo schermo, stampandolo su un foglio o salvandolo su un dispositivo esterno.
-
-== L’idea di base
-
-L’*architettura di Von Neumann* è un modello che aiuta a capire come è organizzato un computer. La sua idea centrale è conservare nella *stessa memoria* sia i *dati* da elaborare sia le *istruzioni* dei programmi.
-
-#grid(columns: (1.1fr, 1fr), column-gutter: 7mm,
-  [
-    - La *CPU* esegue le istruzioni.
-    - La *memoria centrale* contiene dati e istruzioni in uso.
-    - I dispositivi di *input e output* scambiano informazioni con l’esterno.
-    - I *bus* sono i collegamenti attraverso cui comunicano i componenti.
-  ],
-  foto("architettura", altezza: 49mm, didascalia: [CPU, memoria centrale (_memory unit_) e dispositivi di ingresso e uscita.]),
-)
-
-#pagebreak()
-
-= Case e scheda madre
-
-== Il case
+= Il case
 
 #grid(columns: (1.65fr, 1fr), column-gutter: 7mm,
   [
-    Il *case* è il contenitore dei componenti interni di un computer. Li sostiene e li protegge da urti e polvere. Le aperture lasciano passare l’aria e permettono di raggiungere le porte a cui si collegano i dispositivi esterni.
+    Il *case* è il contenitore che racchiude i componenti interni di un computer fisso. Li tiene al loro posto e contribuisce a proteggerli da urti e polvere. Alcune aperture fanno passare l’aria per raffreddarli. Altre permettono di raggiungere le *porte*, cioè i punti a cui colleghiamo cavi e dispositivi esterni.
 
-    Nei portatili e negli smartphone il contenitore viene spesso chiamato *scocca*. La sua forma e i suoi materiali contribuiscono alla protezione, alla dispersione del calore e all’aspetto del dispositivo.
+    Nei portatili e negli smartphone il contenitore viene spesso chiamato *scocca*. Anche in questi dispositivi protegge i componenti interni e aiuta a disperdere il calore, cioè ad allontanarlo verso l’esterno.
   ],
   foto("case", altezza: 65mm, didascalia: [Il case di un computer fisso.]),
 )
 
-== La scheda madre
+= La scheda madre
 
-La *scheda madre* è la scheda principale del computer. Ospita o collega componenti come processore, RAM e porte. Le *piste di rame* sulla sua superficie permettono ai componenti di scambiarsi segnali. Forma e dimensioni cambiano a seconda del dispositivo.
+La *scheda madre* è la scheda elettronica principale del computer. Su di essa sono montati o collegati i componenti che devono lavorare insieme. Tra questi ci sono il *processore*, o *CPU*, che esegue le istruzioni, e la *RAM*, la memoria che contiene i dati e i programmi in uso.
+
+Sulla scheda si trovano sottili percorsi di rame, chiamati *piste*, attraverso cui passano segnali elettrici. I collegamenti che trasportano dati e altri segnali tra i componenti prendono il nome di *bus*. Anche uno smartphone ha una scheda principale, più piccola e di forma diversa rispetto a quella di un computer fisso.
 
 #galleria(
   foto("scheda-madre", altezza: 58mm, didascalia: [Una scheda madre per computer fisso.]),
   foto("scheda-smartphone", altezza: 58mm, didascalia: [La scheda di uno smartphone, estratta dalla scocca.]),
 )
 
-#pagebreak()
-
 = Le periferiche
 
 == Periferiche di input
 
-Una *periferica* è un dispositivo che permette al computer di scambiare dati con l’esterno. Le periferiche di *input*, cioè di ingresso, inviano dati e comandi al computer. La tastiera invia i caratteri digitati; il microfono acquisisce i suoni.
+Una *periferica* è un dispositivo che permette al computer di ricevere dati dall’esterno o di comunicare i risultati. Può essere separata dal computer oppure incorporata al suo interno, come la tastiera di un portatile.
+
+Le periferiche di *input*, cioè di *ingresso*, inviano dati e comandi al computer. Con la tastiera inseriamo lettere e numeri; il microfono rileva i suoni; lo *scanner* trasforma un documento su carta in un’immagine digitale. Il controller permette di dare comandi a un videogioco.
 
 #galleria(
   foto("tastiera", didascalia: [Tastiera]),
@@ -107,10 +77,10 @@ Le periferiche di *output*, cioè di uscita, rendono disponibili i risultati del
 
 == Periferiche di input e output
 
-Alcune periferiche sono sia di *input* sia di *output*: i dati possono viaggiare in entrambe le direzioni.
+Alcune periferiche svolgono entrambe le funzioni: possono sia inviare dati al computer sia riceverli dal computer.
 
 #esempio-teoria(titolo: [Esempi di input e output])[
-  Il *touchscreen* mostra immagini (output) e rileva il tocco (input). Una *chiavetta USB* permette di leggere e salvare dati. Un *router* invia e riceve dati attraverso la rete.
+  Il *touchscreen* mostra immagini (output) e rileva il tocco delle dita (input). Quando leggiamo un file da una *chiavetta USB*, i dati entrano nel computer; quando salviamo un file sulla chiavetta, i dati escono dal computer. Un *router*, il dispositivo che collega reti diverse, invia e riceve dati: lo usiamo, per esempio, per collegare la rete di casa a Internet.
 ]
 
 #galleria(
@@ -119,95 +89,124 @@ Alcune periferiche sono sia di *input* sia di *output*: i dati possono viaggiare
   foto("router", didascalia: [Router]),
 )
 
-#pagebreak()
+= Porte esterne
 
-= Porte e altri componenti
+Le *porte* sono i punti di collegamento presenti sul computer. Hanno forme diverse perché accolgono connettori diversi, come quelli di una chiavetta o di un cavo per il monitor.
 
-== Interfacce e porte esterne
-
-Le *porte* sono i connettori a cui colleghiamo cavi, periferiche e altri dispositivi. Per comunicare, però, non basta un collegamento fisico: i dispositivi devono anche seguire regole comuni, chiamate *protocolli*. L’*interfaccia* comprende le caratteristiche del collegamento e della comunicazione.
-
-#foto("porte", altezza: 61mm, didascalia: [Forme e nomi dei connettori. La figura mostra anche porte usate su computer meno recenti.])
+#foto("porte", altezza: 48mm, didascalia: [Forme e nomi dei connettori. La figura mostra anche porte usate su computer meno recenti.])
 
 #table(
   columns: (1fr, 2.6fr),
   table.header([Porta], [Uso]),
-  [USB (Type A e Type C)], [Tastiere, mouse, chiavette e, su molti dispositivi, alimentazione.],
-  [HDMI], [Audio e video verso monitor e proiettori.],
-  [Ethernet], [Collegamento a reti cablate.],
-  [Jack audio], [Ingresso o uscita audio.],
-  [Slot SD], [Lettura e scrittura di schede di memoria.],
+  [USB (tipo A e tipo C)], [Collegare, per esempio, tastiere, mouse e chiavette. Su molti dispositivi serve anche a ricaricare la batteria.],
+  [Porta HDMI], [Trasmettere immagini e suoni a monitor, televisori e proiettori.],
+  [Ethernet], [Collegare il computer a una rete attraverso un cavo.],
+  [Jack audio], [Collegare dispositivi audio, come cuffie, altoparlanti o microfoni.],
+  [Slot SD], [Inserire una scheda di memoria SD per leggerne o salvarvi i dati.],
 )
 
-All’esterno del computer troviamo anche pulsanti di accensione e LED che ne segnalano lo stato.
+All’esterno troviamo anche il pulsante di accensione e piccole spie luminose, chiamate *LED*, che segnalano, per esempio, se il computer è acceso o se la batteria si sta ricaricando.
 
-== Altri componenti
-
-*GPU e scheda grafica.* La *GPU* è un processore specializzato nell’elaborazione grafica. Può essere integrata nello stesso chip della CPU oppure trovarsi su una *scheda grafica dedicata*, usata per esempio per la grafica 3D.
-
-*Alimentazione.* L’alimentatore fornisce ai componenti l’energia elettrica necessaria. Un portatile può funzionare anche grazie alla batteria.
-
-*Raffreddamento.* Allontana il calore prodotto dai componenti. Può usare dissipatori e ventole oppure un circuito a liquido. Se il calore non viene disperso, il computer può surriscaldarsi e funzionare male.
-
-*Schede aggiuntive.* Si inseriscono negli *slot*, appositi connettori della scheda madre, per aggiungere funzioni come audio, Wi-Fi o Ethernet.
-
-#pagebreak()
+#pagebreak(weak: true)
 
 = La CPU
 
-La *CPU* (_Central Processing Unit_), chiamata anche *processore*, esegue le istruzioni dei programmi ed elabora i dati. Interviene nelle attività del computer, dall’apertura di un documento alla riproduzione di un video.
-
-== I transistor
-
 #grid(columns: (1.85fr, 1fr), column-gutter: 6mm,
   [
-    Una CPU moderna contiene miliardi di *transistor*. Possiamo immaginarli come minuscoli interruttori elettronici: i circuiti formati dai transistor permettono di rappresentare ed elaborare i valori binari *0 e 1*.
-
-    Negli anni Cinquanta un transistor poteva avere dimensioni dell’ordine del centimetro.
+    La *CPU* (_Central Processing Unit_, cioè *unità centrale di elaborazione*), chiamata anche *processore*, è il componente che esegue le istruzioni dei programmi. Viene spesso descritta come il *«cervello» del computer*, perché svolge le operazioni necessarie al suo funzionamento. Segue le istruzioni dei programmi: non pensa come una persona.
   ],
   foto("processore", altezza: 40mm, didascalia: [Un processore visto sopra e sotto.]),
 )
 
-#esempio-teoria(titolo: [Esempio: le dimensioni dei transistor])[
-  Un *nanometro (nm)* è un miliardesimo di metro. Per immaginare questa scala, consideriamo un capello spesso circa *0,06 mm*: nel suo spessore entrerebbero *20.000* segmenti da *3 nm*.
-]
-
 == Frequenza di clock
 
-Il *clock* scandisce il lavoro della CPU attraverso cicli regolari. La sua *frequenza* indica quanti cicli avvengono in un secondo e si misura in *hertz (Hz)*. *1 GHz* significa *un miliardo di cicli al secondo*.
+La *frequenza di clock* è un valore che indica la *velocità di lavoro della CPU*. Si misura in *gigahertz*, abbreviato *GHz*.
 
-Un ciclo non coincide necessariamente con un’istruzione completa. Una frequenza più alta può velocizzare il lavoro, ma le prestazioni dipendono anche dalle caratteristiche del processore e dal programma eseguito.
-
-Mentre usi un’app, il computer può anche aggiornare lo schermo, gestire la tastiera, mantenere la connessione e ricevere notifiche: deve quindi coordinare molte attività.
+A parità di altre caratteristiche, un valore *più alto* permette alla CPU di eseguire le operazioni più velocemente; un valore *più basso* indica una minore velocità di lavoro.
 
 == I core
 
 #grid(columns: (1.2fr, 1fr), column-gutter: 6mm,
   [
-    Un *core* è un’unità della CPU capace di eseguire istruzioni. Più core permettono di distribuire il lavoro e svolgere più attività in parallelo. Le sigle *dual-core*, *quad-core* e *octa-core* indicano rispettivamente *2, 4 e 8 core*.
+    Un *core* è un’unità di lavoro della CPU. Con *più core*, la CPU può svolgere *più operazioni contemporaneamente*: è come avere più lavoratori invece di uno solo.
 
-    Alcune CPU combinano core ad alte prestazioni, per lavori come la grafica 3D e il montaggio video, e core che consumano meno energia, adatti alle attività più leggere.
+    Una CPU *dual-core* ha *2 core*, una *quad-core* ne ha *4* e una *octa-core* ne ha *8*. I diversi core possono lavorare nello stesso momento, permettendo alla CPU di svolgere *due o più operazioni contemporaneamente*.
   ],
-  foto("apple-a15", altezza: 39mm, didascalia: [Nel chip A15 i sei core della CPU sono suddivisi in due per le prestazioni e quattro per l’efficienza.]),
+  foto("apple-a15", altezza: 39mm, didascalia: [Un esempio di processore con sei core.]),
 )
 
-#pagebreak()
+#pagebreak(weak: true)
 
-= Le memorie e la RAM
+= Memoria RAM
 
-== Memoria centrale e memoria secondaria
+Le *memorie* sono i componenti che conservano dati e istruzioni. La *RAM* è la principale memoria usata dal computer mentre lavora. Il nome deriva da _Random Access Memory_. Nella RAM si trovano i programmi in esecuzione e i dati che stanno utilizzando.
 
-La *memoria centrale*, in particolare la *RAM*, contiene i dati e le istruzioni che servono durante il lavoro. È come un *piano di lavoro*: permette un accesso rapido ai materiali in uso, ma ha uno spazio limitato.
+È come un *piano di lavoro*: contiene i materiali che servono in quel momento, pronti da usare. Fa parte della *memoria centrale*, da cui il processore legge dati e istruzioni.
 
-La *memoria secondaria*, come un SSD o un HDD, conserva file, programmi e sistema operativo anche a computer spento. È come un *magazzino*: offre generalmente più spazio della RAM, ma l’accesso ai dati è più lento.
+#grid(columns: (1.6fr, 1fr), column-gutter: 6mm,
+  [
+    La RAM è una memoria *volatile*: per conservare i dati ha bisogno di energia elettrica. Quando il computer viene spento, i dati presenti soltanto nella RAM si perdono. Per conservare un documento, dobbiamo quindi *salvarlo nella memoria secondaria*.
+  ],
+  foto("ram", altezza: 40mm, didascalia: [Un modulo di memoria RAM.]),
+)
 
-== Capacità e velocità
+= Memoria secondaria
 
-La *capacità* indica quanti dati può contenere una memoria. Si misura in *byte* e nei suoi multipli, come GB e TB.
+La *memoria secondaria*, chiamata anche *memoria di archiviazione*, conserva file e programmi anche quando il computer è spento. Ne fanno parte gli *SSD* e gli *HDD*. È come un *magazzino*: conserva i materiali da cui preleviamo ciò che serve per lavorare.
 
-La *velocità di trasferimento* indica quanti dati si possono leggere o scrivere in un secondo. Si misura in *byte al secondo*, per esempio MB/s o GB/s. La velocità di lettura (_read_) può essere diversa da quella di scrittura (_write_).
+== HDD e SSD
 
-La tabella riprende gli esempi delle slide: sono valori indicativi, che cambiano a seconda del dispositivo e del collegamento.
+#grid(columns: (1.15fr, 1fr), column-gutter: 7mm,
+  [
+    Un *HDD* (_Hard Disk Drive_), detto anche *disco rigido*, conserva i dati su dischi che ruotano. Piccoli componenti chiamati *testine* leggono e registrano i dati sulla superficie magnetica dei dischi. Il movimento di queste parti richiede tempo e può produrre rumore. Gli HDD offrono generalmente molto spazio a costo contenuto, ma possono danneggiarsi se subiscono forti urti.
+
+    Un *SSD* (_Solid State Drive_), o *unità a stato solido*, conserva i dati in componenti elettronici e non ha parti meccaniche in movimento. Per questo è silenzioso e, in genere, recupera i dati più velocemente di un HDD. Sia gli SSD sia gli HDD mantengono i dati a computer spento.
+  ],
+  foto("hdd", altezza: 58mm, didascalia: [All’interno di un HDD, la testina si sposta sopra il disco magnetico.]),
+)
+
+#esempio-teoria[
+  Mentre scrivi con Word, il computer usa la RAM per il programma e il testo su cui lavori. Quando *salvi*, registra il documento nella memoria secondaria: potrai ritrovarlo anche dopo aver spento il computer.
+]
+
+== RAM e memoria secondaria a confronto
+
+#table(
+  columns: (0.9fr, 1.4fr, 1.4fr),
+  table.header([Caratteristica], [Memoria RAM], [Memoria secondaria]),
+  [Uso], [Ospita i programmi e i dati in uso.], [Conserva i programmi installati e i file salvati.],
+  [A computer spento], [Perde il contenuto.], [Mantiene il contenuto.],
+  [Velocità di accesso], [Più rapida.], [Più lenta rispetto alla RAM.],
+  [Capacità tipica], [In genere minore.], [In genere maggiore.],
+)
+
+= Altre memorie
+
+== La cache
+
+#grid(columns: (1.35fr, 1fr), column-gutter: 7mm,
+  [
+    La *cache* è una memoria molto veloce, generalmente contenuta nella CPU. Conserva copie di dati e istruzioni che il processore usa spesso o che potrebbe richiedere a breve. Ha una capacità molto più piccola di quella della RAM, spesso misurata in kilobyte (*KB*) o megabyte (*MB*).
+
+    Quando trova un dato nella cache, la CPU può usarlo rapidamente. Se non lo trova, deve recuperarlo dalla RAM. È come tenere a portata di mano un appunto che consultiamo spesso, per evitare di andare a cercarlo ogni volta.
+  ],
+  foto("cache", altezza: 49mm, didascalia: [Nello schema, i livelli di cache L1 e L2 sono più vicini alla CPU rispetto alla RAM.]),
+)
+
+== La ROM e l’avvio
+
+La *ROM* (_Read Only Memory_, cioè *memoria di sola lettura*) serve a conservare le *istruzioni di base* del computer, come quelle necessarie per avviarlo quando premiamo il pulsante di accensione.
+
+Queste istruzioni sono già presenti nel dispositivo e *normalmente non le modifichiamo* quando usiamo il computer. La ROM mantiene il suo contenuto *anche a computer spento*: così le istruzioni sono disponibili alla successiva accensione.
+
+#block(breakable: false, above: 18pt)[
+= Capacità e velocità delle memorie
+
+La *capacità* indica la quantità di dati che una memoria può contenere. Si misura in *byte* e nei suoi multipli, come megabyte (*MB*), gigabyte (*GB*) e terabyte (*TB*). Una memoria da 512 GB può contenere più dati di una da 256 GB.
+
+La *velocità di trasferimento* indica quanti dati si possono leggere o scrivere in un secondo. *Leggere* significa recuperare dati dalla memoria; *scrivere* significa registrarvi dati. La velocità si misura, per esempio, in *MB/s* o *GB/s*: megabyte o gigabyte al secondo. Può essere diversa in lettura (_read_) e in scrittura (_write_).
+
+La tabella distingue capacità e velocità: una memoria capiente non è necessariamente anche veloce. I valori sono esempi indicativi, non limiti validi per tutti i dispositivi.
 
 #table(
   columns: (1.45fr, 1fr, 1fr),
@@ -216,86 +215,19 @@ La tabella riprende gli esempi delle slide: sono valori indicativi, che cambiano
   [SSD], [1–7 GB/s], [128 GB–2 TB],
   [HDD], [100–200 MB/s], [500 GB–10 TB],
 )
-
-== La RAM in uso
-
-La *RAM* è veloce ma *volatile*: il suo contenuto si perde quando viene tolta l’alimentazione. Per conservare un documento occorre quindi salvarlo nella memoria secondaria.
-
-#esempio-teoria[
-  Mentre scrivi con Word, il computer usa la RAM per il programma e il testo su cui lavori. Quando *salvi*, registra il documento nella memoria secondaria: potrai ritrovarlo anche dopo aver spento il computer.
 ]
 
-#foto("ram", altezza: 45mm, didascalia: [Un modulo di memoria RAM.])
+#block(breakable: false)[
+= Altri componenti
 
-#pagebreak()
+*GPU e scheda grafica.* La *GPU* è un processore specializzato nei calcoli necessari per produrre immagini, come quelle di un videogioco. Può trovarsi nello stesso *chip* della CPU, cioè nello stesso piccolo componente elettronico, oppure su una scheda separata, chiamata *scheda grafica dedicata*.
 
-= HDD, SSD, cache e ROM
+*Alimentazione.* L’*alimentatore* riceve energia dalla presa elettrica e la fornisce ai componenti nel modo adatto al loro funzionamento. Nei portatili la batteria conserva energia e permette di usare il computer anche senza la presa.
 
-== La memoria secondaria
+*Raffreddamento.* I componenti producono calore mentre lavorano. Le *ventole* fanno circolare l’aria; i *dissipatori*, parti metalliche a contatto con i componenti, aiutano ad allontanare il calore. Alcuni computer usano anche un liquido che circola in tubi. Il raffreddamento evita che la temperatura diventi troppo alta.
 
-#grid(columns: (1.15fr, 1fr), column-gutter: 7mm,
-  [
-    Gli *HDD* (_Hard Disk Drive_) registrano i dati su dischi magnetici che ruotano. Le testine leggono e scrivono i dati. Hanno parti meccaniche mobili e offrono molto spazio a costo contenuto; rispetto agli SSD sono generalmente più lenti, rumorosi e sensibili agli urti.
+*Schede aggiuntive.* Sono schede che aggiungono funzioni al computer. Si inseriscono negli *slot*, appositi punti di collegamento sulla scheda madre. Una scheda di rete, per esempio, può permettere di collegarsi senza fili tramite *Wi-Fi* oppure con un cavo Ethernet.
 
-    Gli *SSD* (_Solid State Drive_) conservano i dati in memorie elettroniche, senza parti mobili. Sono generalmente più veloci e silenziosi degli HDD. Anche smartphone, tablet e smartwatch usano memorie elettroniche che mantengono i dati allo spegnimento.
-  ],
-  foto("hdd", altezza: 58mm, didascalia: [All’interno di un HDD, la testina si sposta sopra il disco magnetico.]),
-)
-
-== La cache
-
-#grid(columns: (1.35fr, 1fr), column-gutter: 7mm,
-  [
-    La *cache* è una memoria molto veloce, integrata nella CPU o vicina a essa. Conserva copie di dati e istruzioni che il processore potrebbe usare di nuovo. È molto più piccola della RAM: la sua capacità si misura solitamente in kilobyte o megabyte.
-
-    Se il dato è già nella cache, la CPU può ottenerlo rapidamente. Altrimenti lo recupera dalla RAM e può conservarne una copia nella cache per gli usi successivi.
-  ],
-  foto("cache", altezza: 49mm, didascalia: [Nello schema, i livelli di cache L1 e L2 sono più vicini alla CPU rispetto alla RAM.]),
-)
-
-== La ROM e l’avvio
-
-La *ROM* (_Read Only Memory_) è una memoria *non volatile*, destinata alla lettura di istruzioni già registrate. Può contenere istruzioni fondamentali per l’avvio o il funzionamento di un dispositivo.
-
-Nei computer moderni il *firmware* di avvio è spesso conservato in una memoria *flash*. Anche questa mantiene i dati a computer spento, ma permette di aggiornare il firmware.
-
-#pagebreak()
-
-= L’attività dei pancake
-
-Questa attività aiuta a capire perché il computer usa memorie diverse. Preparerai la stessa ricetta in due situazioni: prima con ingredienti e strumenti sparsi nella classe, poi con tutto a portata di mano sul piano di lavoro. Cambierà il tempo necessario per recuperare l’occorrente.
-
-#galleria(
-  foto("pancake", altezza: 60mm, didascalia: [Pancake pronti da servire.]),
-  [
-    == Ingredienti
-
-    - 250 ml di latte
-    - 200 g di farina 00
-    - 65 g di zucchero
-    - 1 uovo
-
-    == Materiale
-
-    Una ciotola, una padella e una frusta.
-  ],
-)
-
-== Preparazione
-
-+ Metti nella ciotola l’uovo insieme allo zucchero e mescola.
-+ Aggiungi il latte e continua a mescolare.
-+ Aggiungi la farina e mescola finché non ci sono più grumi.
-+ Versa il composto in padella e cuoci per circa 4 minuti.
-
-== Le due esecuzioni
-
-*Prima esecuzione: materiali lontani.* Gli ingredienti e gli strumenti sono sparsi nella classe. Ogni volta che serve qualcosa, devi andare a prenderlo e interrompere la preparazione.
-
-*Seconda esecuzione: materiali a portata di mano.* Gli ingredienti e gli strumenti sono sul piano di lavoro. Puoi prenderli rapidamente e proseguire con meno interruzioni.
-
-#da-ricordare[Il piano di lavoro e il magazzino][
-  La ricetta rappresenta il programma. Il piano di lavoro è come la RAM: contiene ciò che serve durante l’attività. Il magazzino è come la memoria secondaria: conserva i materiali anche quando non li stiamo usando. Portarli sul piano di lavoro rende più rapido il loro utilizzo.
 ]
 ]
 
@@ -362,16 +294,40 @@ Quale memoria contiene temporaneamente il testo di un documento mentre lo stai s
 
 #pagebreak()
 
-= 4. Vero o falso? Motiva
+= 4. Vero o falso?
 
-Spunta una casella per ogni frase. Spiega la tua scelta e correggi le frasi false.
+Per ogni affermazione, spunta V se è vera o F se è falsa.
 
-#affermazione(1)[La CPU esegue le istruzioni dei programmi ed elabora i dati.]
-#affermazione(2)[La RAM conserva il suo contenuto anche quando viene tolta l’alimentazione.]
-#affermazione(3)[Un touchscreen è una periferica sia di input sia di output.]
-#affermazione(4)[Gli SSD contengono dischi magnetici rotanti e testine meccaniche.]
-#affermazione(5)[Un ciclo di clock coincide sempre con un’istruzione completa.]
-#affermazione(6)[La cache conserva copie di dati e istruzioni che potrebbero servire di nuovo alla CPU.]
+#let frasi = (
+  [La CPU esegue le istruzioni dei programmi ed elabora i dati.],
+  [La RAM conserva il suo contenuto anche quando viene tolta l’alimentazione.],
+  [Un touchscreen è una periferica sia di input sia di output.],
+  [Gli SSD contengono dischi magnetici rotanti e testine meccaniche.],
+  [La frequenza di clock della CPU si misura in gigabyte.],
+  [La cache conserva copie di dati e istruzioni che potrebbero servire di nuovo alla CPU.],
+  [Il case racchiude e protegge i componenti interni di un computer fisso.],
+  [Gli smartphone sono privi di scheda madre.],
+  [I bus trasportano dati e altri segnali tra i componenti.],
+  [Il microfono è una periferica di output.],
+  [La porta HDMI può trasmettere immagini ma non suoni.],
+  [Una porta Ethernet permette di collegare il computer a una rete via cavo.],
+  [Una CPU quad-core ha quattro core.],
+  [Un SSD perde i file salvati quando si spegne il computer.],
+  [La ROM può conservare le istruzioni necessarie all’avvio.],
+  [I gigabyte al secondo misurano la capacità di una memoria.],
+  [L’alimentatore fornisce energia elettrica ai componenti.],
+  [La GPU si trova sempre su una scheda grafica separata.],
+  [Le ventole fanno circolare l’aria per raffreddare i componenti.],
+  [In genere la RAM può contenere più dati della memoria secondaria.],
+)
+
+#let casella = box(width: 3mm, height: 3mm, stroke: 0.5pt + grigio)
+#table(
+  columns: (10mm, 1fr, 10mm, 10mm),
+  align: (center, left, center, center),
+  table.header([N.], [Affermazione], [V], [F]),
+  ..frasi.enumerate(start: 1).map(((numero, frase)) => (str(numero), frase, casella, casella)).flatten(),
+)
 
 #pagebreak()
 
