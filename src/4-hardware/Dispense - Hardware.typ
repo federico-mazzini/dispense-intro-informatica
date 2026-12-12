@@ -238,11 +238,6 @@ La tabella distingue capacità e velocità: una memoria capiente non è necessar
 #set par(justify: false)
 #pagebreak()
 
-#let domanda(numero, body, righe: 4) = block(width: 100%, breakable: false, above: 10pt, below: 10pt)[
-  *#numero.* #body
-  #risposta(righe: righe)
-]
-
 #titolo-sezione[Esercizi: l’hardware]
 
 = 1. Completa il testo: il lavoro del computer
@@ -331,12 +326,96 @@ Per ogni affermazione, spunta V se è vera o F se è falsa.
 
 #pagebreak()
 
-= 5. Rispondi e ragiona
+#titolo-sezione[Attività di laboratorio – CPU e RAM]
 
-Rispondi con frasi complete. Usa gli esempi della teoria quando ti sono utili.
+*Obiettivo.* Osservare il funzionamento della CPU e della memoria RAM del computer durante il suo utilizzo.
 
-#domanda(1)[Scrivi una parola con la tastiera e la vedi sul monitor. Quali sono l’input, l’elaborazione e l’output?]
-#domanda(2)[Che differenza c’è tra RAM e memoria secondaria? Usa il confronto con il piano di lavoro e il magazzino.]
-#domanda(3)[Un computer ha un SSD da 512 GB con una velocità di lettura di 2 GB/s. Che cosa indicano i due valori? Quale descrive la capacità e quale la velocità?]
-#domanda(4)[Che cosa sono i core di una CPU? Perché avere più core può essere utile quando il computer deve svolgere più attività?]
+Svolgi le seguenti attività e riporta sul quaderno le risposte e i valori osservati.
+
+= 1. Gestione attività
+
+Apri Gestione attività di Windows utilizzando la combinazione di tasti `Ctrl + Shift + Esc`.
+
+- Accedi alla sezione *Prestazioni*.
+- Osserva le voci presenti in questa sezione. Quali sono? A quali componenti del computer fanno riferimento?
+
+= 2. CPU
+
+Seleziona la voce *CPU*.
+
+== Osservazione
+
+- Qual è il modello del processore del tuo computer?
+- Quali sono le metriche visualizzate?
+- Spiega il significato di queste metriche: *Utilizzo*, *Velocità*, *Processi*, *Velocità di base* e *Core*.
+- Che cosa rappresenta il grafico? Che cosa indicano i due assi?
+
+== Sperimentazione
+
++ Riporta i valori delle metriche sul quaderno.
++ Apri almeno tre programmi a tua scelta.
++ Osserva il grafico durante l’apertura dei programmi.
++ Riporta nuovamente i valori delle metriche sul quaderno.
++ Lascia aperti i primi programmi e aprine altri cinque. Osserva il grafico mentre li apri e annota di nuovo i valori.
++ Disegna il grafico sul quaderno e segna i punti in cui hai aperto i primi programmi e gli altri cinque.
++ Confronta i valori ottenuti. Quali sono cambiati? Perché?
+
+Al termine, chiudi i programmi aperti.
+
+*Modello da ricopiare sul quaderno.*
+
+#table(
+  columns: (0.9fr, 1fr, 1fr, 1fr),
+  table.header([Metrica CPU], [Prima dell’apertura], [Dopo i primi programmi], [Dopo altri cinque programmi]),
+  [Utilizzo (%)], [], [], [],
+  [Velocità (GHz)], [], [], [],
+  [Processi], [], [], [],
+  [Velocità di base (GHz)], [], [], [],
+  [Core], [], [], [],
+)
+
+#pagebreak()
+
+= 3. Memoria
+
+Seleziona la voce *Memoria*.
+
+== Osservazione
+
+- Di quale tipo di memoria si tratta?
+- Quanta memoria è installata nel computer?
+- Quali sono le metriche visualizzate?
+- Spiega il significato delle voci _In uso_ e _Disponibile_.
+- Che cosa rappresenta il grafico?
+
+== Sperimentazione
+
++ Riporta i valori delle metriche sul quaderno.
++ Apri almeno tre programmi a tua scelta.
++ Osserva il grafico e riporta nuovamente i valori delle metriche sul quaderno.
++ Lascia aperti i primi programmi e aprine altri cinque. Osserva il grafico mentre li apri e annota di nuovo i valori.
++ Disegna il grafico sul quaderno e segna i punti in cui hai aperto i primi programmi e gli altri cinque.
++ Confronta i valori ottenuti. Quali sono cambiati? Perché?
++ Chiudi i programmi e osserva che cosa succede.
+
+*Modello da ricopiare sul quaderno.*
+
+#table(
+  columns: (0.8fr, 1fr, 1fr, 1fr, 1fr),
+  table.header(
+    [Metrica RAM],
+    [Prima dell’apertura],
+    [Dopo i primi programmi],
+    [Dopo altri cinque programmi],
+    [Dopo la chiusura],
+  ),
+  [In uso (GB)], [], [], [], [],
+  [Disponibile (GB)], [], [], [], [],
+)
+
+= 4. Considerazioni finali
+
+- Perché la CPU e la RAM vengono utilizzate anche quando non stai svolgendo alcuna attività?
+- Perché l’utilizzo della CPU può diminuire anche se i programmi rimangono aperti?
+- Che cosa potrebbe succedere se la memoria RAM disponibile non fosse sufficiente?
 ]
