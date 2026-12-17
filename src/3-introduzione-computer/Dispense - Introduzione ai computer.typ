@@ -281,4 +281,23 @@ Rispondi con frasi complete. Usa gli esempi della teoria quando ti sono utili.
 #domanda(2)[Che differenza c’è tra un computer portatile e un sistema embedded dentro una lavatrice? Considera lo scopo per cui vengono usati.]
 #domanda(3)[Quando apri una pagina web, che cosa chiedi a un server? Che cosa riceve il tuo dispositivo?]
 #domanda(4)[Considera uno smartphone. Indica due elementi hardware e due esempi di software e spiega la differenza tra i due gruppi.]
+
+#pagebreak()
+
+= 6. Dove si nasconde un computer?
+
+*Da svolgere sul quaderno.*
+
+Individuare un oggetto di uso quotidiano in cui non si pensava fosse presente un computer (sistema embedded). Descrivere l’oggetto, il suo funzionamento e il ruolo del computer al suo interno.
+
+// Esempio di caricabatterie con microcontrollore e USB Power Delivery.
+// https://www.infineon.com/products/universal-serial-bus/usb-c-ac-dc-and-dc-dc-charging-solutions/ez-pd-ccg3pa-usb-c-pd
+// https://www.ti.com/lit/eb/slyy228/slyy228.pdf
+#esempio-teoria(titolo: [Esempio · Il caricabatterie da muro])[
+  In alcuni caricabatterie è presente un *piccolo computer*. Quando il telefono è in carica, il caricabatterie e il telefono possono comunicare. Il telefono, in base alle sue caratteristiche, può richiedere più o meno potenza di ricarica. Il piccolo computer all’interno del caricabatterie controlla se può soddisfare la richiesta e regola di conseguenza la potenza fornita. È grazie a questa comunicazione che possiamo utilizzare, per esempio, la *ricarica rapida*.
+
+  #block(above: 10pt)[
+    #image("/assets/immagini/3-introduzione-computer/caricabatterie.png", width: 100%, alt: "Smartphone e tablet collegati con cavi ai caricabatterie inseriti in una presa multipla.")
+  ]
+]
 ]
