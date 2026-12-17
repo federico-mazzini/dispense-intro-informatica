@@ -188,31 +188,35 @@ I programmi vengono conservati nella memoria del dispositivo. Quando li usiamo, 
 
 #titolo-sezione[Esercizi: introduzione ai computer]
 
+#[
+#set par(leading: 0.9em, spacing: 1.15em)
+
 = 1. Completa il testo: i diversi computer
 
-Inserisci le parole al posto giusto. Usa ogni parola una sola volta.
+Completa il racconto con i termini studiati. Puoi usare anche i nomi inglesi.
 
-#richiamo[
-  *PAROLE:* controller · portatili · wearable · desktop · embedded · touchscreen · batteria · server
-]
+Per la giornata dello sport, la classe organizza una gara di corsa. In laboratorio gli studenti preparano l’elenco dei partecipanti sui computer #vuoto(32mm), ciascuno con il proprio monitor e una tastiera separata.
 
-I computer #vuoto(30mm) sono progettati per essere usati su una scrivania. I computer #vuoto(30mm), invece, sono facili da trasportare e possono funzionare grazie a una #vuoto(28mm) ricaricabile.
+Al traguardo manca una presa di corrente. Per registrare i tempi, Sara porta un computer #vuoto(32mm) che ha lo schermo e la tastiera uniti da una cerniera. Prima di uscire controlla che la #vuoto(32mm) sia carica.
 
-Smartphone e tablet si possono comandare toccando uno schermo #vuoto(35mm). Per giocare con una console si usa spesso un #vuoto(32mm).
+Durante la corsa, Luca controlla il battito del cuore sullo smartwatch. Come gli occhiali intelligenti, lo smartwatch rientra nella categoria dei dispositivi #vuoto(32mm). Per misurare il battito e rilevare i movimenti del polso usa dei #vuoto(32mm).
 
-I dispositivi #vuoto(30mm) possono essere indossati. I sistemi #vuoto(30mm) sono incorporati in altri dispositivi per svolgere compiti specifici. I #vuoto(25mm) forniscono dati e servizi ad altri dispositivi attraverso una rete.
+A fine gara, Sara pubblica la classifica sul sito della scuola e spegne il suo computer. Anche la sera i compagni possono vedere i risultati. Quando aprono il link sul telefono, il #vuoto(32mm) che ospita il sito riceve la richiesta e invia i dati al #vuoto(32mm), che mostra la pagina sullo schermo.
+
+Quando Luca torna a casa, mette la maglia in lavatrice. A decidere quando passare dal lavaggio al risciacquo è un computer che fa parte della lavatrice stessa. Questo tipo di computer si chiama sistema #vuoto(32mm).
 
 = 2. Completa il testo: parti fisiche e programmi
 
-Inserisci le parole al posto giusto. Usa ogni parola una sola volta.
+Completa il testo con i termini studiati. In alcuni spazi servono due parole.
 
-#richiamo[
-  *PAROLE:* programmi · scheda madre · Android · hardware · istruzioni · software
+In laboratorio, il tecnico sostituisce una tastiera e aggiorna il programma di scrittura. Nel primo caso interviene sull’#vuoto(32mm), nel secondo sul #vuoto(32mm). La tastiera e la #vuoto(38mm) appartengono allo stesso gruppo, anche se una è sulla scrivania e l’altra collega tra loro i componenti interni del computer.
+
+Anna apre un documento e preme il tasto con la freccia verso destra. Sullo schermo il cursore si sposta di un carattere. Poi avvia un videogioco e preme lo stesso tasto. Questa volta si muove il personaggio.
+
+Come descriviamo i due casi con i termini inglesi studiati? Il computer riceve lo stesso #vuoto(30mm), ma produce un #vuoto(30mm) diverso. Il risultato cambia perché il computer esegue le #vuoto(34mm) del programma in uso.
+
+Anna chiude il gioco e torna al documento. Il programma che gestisce la tastiera, lo schermo e le applicazioni aperte è il #vuoto(45mm). Windows e Android ne sono due esempi.
 ]
-
-L’insieme delle parti fisiche di un computer si chiama #vuoto(30mm). Ne fanno parte la tastiera, il monitor e la #vuoto(35mm).
-
-L’insieme dei #vuoto(30mm) si chiama invece #vuoto(30mm). Un programma contiene le #vuoto(30mm) che il computer esegue. Windows e #vuoto(25mm) sono esempi di sistemi operativi.
 
 #pagebreak()
 
