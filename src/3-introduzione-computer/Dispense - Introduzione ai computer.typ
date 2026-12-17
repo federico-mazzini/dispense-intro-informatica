@@ -277,7 +277,7 @@ Rispondi *sul quaderno* con frasi complete. Usa gli esempi della teoria quando t
   [Considera uno smartphone. Indica due elementi hardware e due esempi di software e spiega la differenza tra i due gruppi.],
 )
 
-= 6. Dove si nasconde un computer?
+= 6. I computer embedded. Dove si nascondono?
 
 *Da svolgere sul quaderno.*
 
