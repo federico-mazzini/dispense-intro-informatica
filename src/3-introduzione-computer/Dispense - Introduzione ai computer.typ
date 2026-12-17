@@ -186,11 +186,6 @@ I programmi vengono conservati nella memoria del dispositivo. Quando li usiamo, 
 #set par(justify: false)
 #pagebreak()
 
-#let domanda(numero, body, righe: 4) = block(width: 100%, breakable: false, above: 10pt, below: 10pt)[
-  *#numero.* #body
-  #risposta(righe: righe)
-]
-
 #titolo-sezione[Esercizi: introduzione ai computer]
 
 = 1. Completa il testo: i diversi computer
@@ -230,9 +225,6 @@ Scrivi le parole nei riquadri corretti. Usa ogni parola una sola volta.
 ]
 
 #diagramma("/assets/svg/mappa-esercizi-introduzione-computer.svg")
-
-Scegli uno dei tipi di computer indicati nella mappa. Scrivi un esempio concreto e spiega per quale attività viene usato.
-#risposta(righe: 3)
 
 #pagebreak()
 
@@ -275,14 +267,15 @@ Per ogni affermazione, spunta V se è vera o F se è falsa.
 
 = 5. Rispondi e ragiona
 
-Rispondi con frasi complete. Usa gli esempi della teoria quando ti sono utili.
+Rispondi *sul quaderno* con frasi complete. Usa gli esempi della teoria quando ti sono utili.
 
-#domanda(1)[Perché uno smartphone può essere considerato un computer? Indica almeno due attività che permette di svolgere.]
-#domanda(2)[Che differenza c’è tra un computer portatile e un sistema embedded dentro una lavatrice? Considera lo scopo per cui vengono usati.]
-#domanda(3)[Quando apri una pagina web, che cosa chiedi a un server? Che cosa riceve il tuo dispositivo?]
-#domanda(4)[Considera uno smartphone. Indica due elementi hardware e due esempi di software e spiega la differenza tra i due gruppi.]
-
-#pagebreak()
+#enum(
+  indent: 5mm, body-indent: 0.6em, spacing: 0.8em,
+  [Perché uno smartphone può essere considerato un computer? Indica almeno due attività che permette di svolgere.],
+  [Che differenza c’è tra un computer portatile e un sistema embedded dentro una lavatrice? Considera lo scopo per cui vengono usati.],
+  [Quando apri una pagina web, che cosa chiedi a un server? Che cosa riceve il tuo dispositivo?],
+  [Considera uno smartphone. Indica due elementi hardware e due esempi di software e spiega la differenza tra i due gruppi.],
+)
 
 = 6. Dove si nasconde un computer?
 
